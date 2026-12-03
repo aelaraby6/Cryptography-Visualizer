@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 
+from gui import theme
 from gui.cipher_page import CipherPage
 from gui.home_page import HomePage
 
@@ -10,7 +11,10 @@ class App(tk.Tk):
         super().__init__()
         self.title("CipherLab")
         self.geometry("900x650")
-        self.container = ttk.Frame(self)
+        self.minsize(800, 620)
+        self.configure(bg=theme.BG)
+        theme.configure_styles(self)
+        self.container = ttk.Frame(self, style="App.TFrame")
         self.container.pack(fill="both", expand=True)
         self.show_home()
 
