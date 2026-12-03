@@ -1,6 +1,6 @@
 # Cryptography Visualizer
 
-A desktop educational tool that implements **12 algorithms** from the course and shows **every encryption step visually** (step-by-step), together with comparison and learning tools.
+A desktop educational tool that implements **13 algorithms** from the course and shows **every encryption step visually** (step-by-step), together with comparison and learning tools.
 
 ---
 
@@ -15,19 +15,20 @@ A desktop educational tool that implements **12 algorithms** from the course and
    - 4.3 [Small example (Playfair matrix generation)](#43-small-example-playfair-matrix-generation)
 5. [Algorithm Details](#5-algorithm-details-what-to-show-and-what-to-know)
    - 5.1 [Classical Ciphers](#51-classical-ciphers)
-     - [Playfair](#1-playfair)
-     - [Vigenere](#2-vigenere)
-     - [Monoalphabetic](#3-monoalphabetic)
-     - [Vernam (One-Time Pad)](#4-vernam-one-time-pad)
-     - [Rail Fence](#5-rail-fence)
-     - [Row Transposition](#6-row-transposition)
-     - [Hill](#7-hill)
-     - [Affine](#8-affine)
+     - [Caesar](#1-caesar)
+     - [Playfair](#2-playfair)
+     - [Vigenere](#3-vigenere)
+     - [Monoalphabetic](#4-monoalphabetic)
+     - [Vernam (One-Time Pad)](#5-vernam-one-time-pad)
+     - [Rail Fence](#6-rail-fence)
+     - [Row Transposition](#7-row-transposition)
+     - [Hill](#8-hill)
+     - [Affine](#9-affine)
    - 5.2 [Modern Ciphers](#52-modern-ciphers)
-     - [DES](#9-des)
-     - [AES](#10-aes)
-     - [RSA (plus)](#11-rsa-plus)
-     - [Password Hashing (plus)](#12-password-hashing-plus)
+     - [DES](#10-des)
+     - [AES](#11-aes)
+     - [RSA (plus)](#12-rsa-plus)
+     - [Password Hashing (plus)](#13-password-hashing-plus)
 6. [Standout Features](#6-standout-features)
 7. [GUI Layout](#7-gui-layout)
 8. [Work Split (3 members)](#8-work-split-3-members)
@@ -86,6 +87,7 @@ CipherLab/
 │   ├── utils.py                 # gcd, modular inverse, text cleaning, bit helpers
 │   │
 │   ├── classical/
+│   │   ├── caesar.py
 │   │   ├── playfair.py
 │   │   ├── vigenere.py
 │   │   ├── monoalphabetic.py
@@ -110,7 +112,7 @@ CipherLab/
 │   │   ├── matrix_renderer.py   # Playfair, Hill, AES state
 │   │   ├── grid_renderer.py     # Rail Fence, Row Transposition
 │   │   ├── bits_renderer.py     # Vernam, DES
-│   │   └── text_renderer.py     # Vigenere, Affine, Mono, RSA, Hashing
+│   │   └── text_renderer.py     # Caesar, Vigenere, Affine, Mono, RSA, Hashing
 │   ├── compare_tab.py
 │   ├── cascade_tab.py
 │   ├── learn_tab.py
@@ -203,7 +205,15 @@ class Playfair(BaseCipher):
 
 ### 5.1 Classical Ciphers
 
-#### 1) Playfair
+#### 1) Caesar
+- **Type:** Monoalphabetic substitution by a fixed shift (the simplest cipher in the project, and a special case of Affine with `a = 1`).
+- **Formula:** `C = (P + k) mod 26`, decryption `P = (C - k) mod 26`.
+- **Key:** an integer `k` from 0 to 25 (3 is the classic Caesar shift).
+- **Visualizer steps:** draw two alphabet rows, the plain alphabet on top and the shifted alphabet below it, then for each letter highlight the plaintext letter, its number (A=0 ... Z=25), the addition `+ k`, the `mod 26` wrap-around, and the resulting letter.
+- **Test vector:** key `3`, plaintext `ATTACKATDAWN` gives `DWWDFNDWGDZQ`.
+- **Likely questions:** What is the key space (only 25 useful shifts)? Why is it trivially breakable? How is it related to Affine and Vigenere (Vigenere is Caesar with a different shift per letter)?
+
+#### 2) Playfair
 - **Type:** Digraph substitution using a 5x5 matrix.
 - **Visualizer steps:**
   1. Build the matrix from the key (I and J merged).
@@ -216,7 +226,7 @@ class Playfair(BaseCipher):
 - **Test vector:** key `MONARCHY`, plaintext `instruments` gives `GATLMZCLRQTX`.
 - **Likely questions:** Why is J merged with I? What is the weakness of the padding rule? Why is it stronger than Monoalphabetic? (There are 25x24 possible digraphs instead of 26 single letters.)
 
-#### 2) Vigenere
+#### 3) Vigenere
 - **Type:** Polyalphabetic substitution.
 - **Formula:** `C = (P + K) mod 26`, decryption `P = (C - K) mod 26`.
 - **Visualizer steps:** a three-row table (plaintext, repeated key, ciphertext) with numeric values (A=0 ... Z=25) and the addition for each letter.
@@ -224,29 +234,29 @@ class Playfair(BaseCipher):
 - **Test vector:** key `DECEPTIVE`, plaintext `wearediscoveredsaveyourself` gives `ZICVTWQNGRZGVTWAVZHCQYGLMGJ`.
 - **Likely questions:** How is it broken (Kasiski, Index of Coincidence)? How does key length affect security?
 
-#### 3) Monoalphabetic
+#### 4) Monoalphabetic
 - **Type:** Substitution using a random permutation of the 26 letters.
 - **Visualizer steps:** show the mapping table (`A->Q, B->W, ...`) and highlight the substituted letter for each character.
 - **Key space:** 26! (about 4 x 10^26), so brute force is infeasible.
 
-#### 4) Vernam (One-Time Pad)
+#### 5) Vernam (One-Time Pad)
 - **Type:** XOR of the message with a key that is the same length, truly random, and never reused.
 - **Visualizer steps:** each character as ASCII, then binary, then bit-by-bit XOR with the key, then the result in hex.
 - **Quick check:** `A (01000001) XOR K (01001011) = 00001010`.
 - **Likely questions:** Why does it give perfect secrecy? What happens if the key is reused? (Include a demo: `C1 XOR C2 = P1 XOR P2`.)
 
-#### 5) Rail Fence
+#### 6) Rail Fence
 - **Type:** Transposition.
 - **Visualizer steps:** draw the actual zigzag with the chosen number of rails, then read the rails row by row.
 - **Test vector:** plaintext `WEAREDISCOVEREDFLEEATONCE`, 3 rails gives `WECRLTEERDSOEEFEAOCAIVDEN`.
 
-#### 6) Row Transposition
+#### 7) Row Transposition
 - **Type:** Transposition using a table and a column order.
 - **Visualizer steps:** write the text into a table whose width equals the key length, color each column, then read the columns in key order (for example `4312567`).
 - **Note:** decide what fills the empty cells (padding with `X`).
 - **Likely questions:** How does it differ from Rail Fence? What if we apply it twice (double transposition)?
 
-#### 7) Hill
+#### 8) Hill
 - **Type:** Polygraphic substitution using linear algebra.
 - **Formula:** `C = K * P mod 26`, decryption `P = K^-1 * C mod 26`.
 - **Key condition:** `gcd(det(K), 26) = 1`. The GUI must check this and explain why a key is rejected.
@@ -254,7 +264,7 @@ class Playfair(BaseCipher):
 - **Test vector:** key `GYBNQKURP` (3x3), plaintext `paymoremoney` gives `LNSHDLEWMTRW`.
 - **Weakness:** known-plaintext attack (with n plaintext/ciphertext blocks you can solve for the key).
 
-#### 8) Affine
+#### 9) Affine
 - **Formula:** `C = (a*P + b) mod 26`, decryption `P = a^-1 * (C - b) mod 26`.
 - **Condition:** `gcd(a, 26) = 1`, so `a` is one of {1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25} (12 values).
 - **Key space:** 12 x 26 = 312 keys.
@@ -264,7 +274,7 @@ class Playfair(BaseCipher):
 
 ### 5.2 Modern Ciphers
 
-#### 9) DES
+#### 10) DES
 
 | Property | Value |
 |---|---|
@@ -284,7 +294,7 @@ class Playfair(BaseCipher):
 - **Test vector:** key `133457799BBCDFF1`, plaintext `0123456789ABCDEF` gives `85E813540F0AB405`.
 - **Likely questions:** Why does Feistel decrypt with the same algorithm using reversed subkeys? Why is DES considered broken (short key)? What is 3DES? What are the roles of the S-box (confusion) and the P permutation (diffusion)?
 
-#### 10) AES
+#### 11) AES
 
 | Property | Value |
 |---|---|
@@ -303,7 +313,7 @@ class Playfair(BaseCipher):
 - **Likely questions:** What is MixColumns and GF(2^8)? Why does the last round omit MixColumns? How is the S-box constructed? How does AES differ from DES?
 - **Modes (extra):** ECB vs CBC, with a demo using repetitive data that shows the weakness of ECB.
 
-#### 11) RSA (plus)
+#### 12) RSA (plus)
 - **Visualizer steps:**
   1. Choose primes `p` and `q` (with a primality test).
   2. Compute `n = p*q` and `phi(n) = (p-1)(q-1)`.
@@ -314,7 +324,7 @@ class Playfair(BaseCipher):
 - **Extra:** a simple digital signature (Sign / Verify).
 - **Likely questions:** Why does security rely on the difficulty of factoring `n`? Why is RSA usually used only for key exchange?
 
-#### 12) Password Hashing (plus)
+#### 13) Password Hashing (plus)
 - **Demo comparing:**
   1. Plain SHA-256 (no salt).
   2. SHA-256 with a random **salt**.
@@ -349,19 +359,19 @@ class Playfair(BaseCipher):
 +---------------+----------------------------------------------+
 |  Algorithms   |  [Encrypt/Decrypt] [Compare] [Cascade]       |
 |  -----------  |  [Learn] [Quiz]                              |
-|  > Playfair   | -------------------------------------------- |
-|  > Vigenere   |  Plaintext:  [____________________________]  |
-|  > Monoalpha. |  Key:        [______________]  (key help)    |
-|  > Vernam     |  [Encrypt]  [Decrypt]  [Clear]               |
-|  > Rail Fence | -------------------------------------------- |
-|  > Row Trans. |   +------- Visualization Canvas ----------+  |
-|  > Hill       |   |  (matrix / table / bits / drawing)     |  |
-|  > Affine     |   +----------------------------------------+  |
-|  > DES        |   Step 3/12: "Round 1 - S-box substitution"  |
-|  > AES        |   Explanation text for this step...          |
-|  > RSA (+)    |   [Prev]  [Next]  [Play]  ---o--- speed      |
-|  > Hashing(+) | -------------------------------------------- |
-|               |  Result: ______________________  [Copy]      |
+|  > Caesar     | -------------------------------------------- |
+|  > Playfair   |  Plaintext:  [____________________________]  |
+|  > Vigenere   |  Key:        [______________]  (key help)    |
+|  > Monoalpha. |  [Encrypt]  [Decrypt]  [Clear]               |
+|  > Vernam     | -------------------------------------------- |
+|  > Rail Fence |   +------- Visualization Canvas ----------+  |
+|  > Row Trans. |   |  (matrix / table / bits / drawing)     |  |
+|  > Hill       |   +----------------------------------------+  |
+|  > Affine     |   Step 3/12: "Round 1 - S-box substitution"  |
+|  > DES        |   Explanation text for this step...          |
+|  > AES        |   [Prev]  [Next]  [Play]  ---o--- speed      |
+|  > RSA (+)    | -------------------------------------------- |
+|  > Hashing(+) |  Result: ______________________  [Copy]      |
 +---------------+----------------------------------------------+
 ```
 
@@ -369,7 +379,7 @@ class Playfair(BaseCipher):
 - `matrix_renderer`: Playfair, Hill, AES state
 - `grid_renderer`: Rail Fence, Row Transposition
 - `bits_renderer`: Vernam, DES
-- `text_renderer`: Vigenere, Affine, Monoalphabetic, RSA, Hashing
+- `text_renderer`: Caesar, Vigenere, Affine, Monoalphabetic, RSA, Hashing
 
 ---
 
@@ -377,7 +387,7 @@ class Playfair(BaseCipher):
 
 | Member | Responsibility | Deliverables |
 |---|---|---|
-| Member 1: Classical | Playfair, Vigenere, Mono, Vernam, Rail Fence, Row Transposition, Hill, Affine | All 8 ciphers, their steps, and tests |
+| Member 1: Classical | Caesar, Playfair, Vigenere, Mono, Vernam, Rail Fence, Row Transposition, Hill, Affine | All 9 ciphers, their steps, and tests |
 | Member 2: Modern | DES, AES, RSA, Hashing | All 4 modules, their steps, tests, and AES modes |
 | Member 3: GUI and Integration | Entire GUI, Step Viewer, Renderers, Compare, Cascade, Learn, Export | Complete interface, integration, PyInstaller build |
 
@@ -389,7 +399,7 @@ class Playfair(BaseCipher):
 
 | Week | Goal |
 |---|---|
-| 1 | Agree on `Step` / `BaseCipher`, set up structure and a Git repo, get a basic GUI working with one cipher (for example Affine) |
+| 1 | Agree on `Step` / `BaseCipher`, set up structure and a Git repo, get a basic GUI working with one cipher (for example Caesar) |
 | 2 | Remaining classical ciphers, DES / AES (without advanced visualization), and the renderers |
 | 3 | Step Visualizer for all ciphers, RSA / Hashing |
 | 4 | Cascade / Compare / Learn, tests, cleanup, `.exe`, and practice answering questions |
@@ -426,7 +436,7 @@ def test_roundtrip_all():
 ## 11. Delivery and Discussion Checklist
 
 - [ ] The code runs on the delivery machine (keep the `.exe` as a backup).
-- [ ] All 12 algorithms work for both encryption and decryption.
+- [ ] All 13 algorithms work for both encryption and decryption.
 - [ ] Every member can explain any part of the project, not only the part they wrote.
 - [ ] The team is ready to open the code and explain a specific step (for example, how the S-box output is computed in DES).
 - [ ] Each member brings a national ID or college ID on exam day.
@@ -439,6 +449,7 @@ def test_roundtrip_all():
 
 | Algorithm | Type | Key | Key space | Weakness |
 |---|---|---|---|---|
+| Caesar | Monoalphabetic (shift) | Integer shift | 25 | Brute force / frequency |
 | Playfair | Digraph substitution | Word | about 25! | Digraph frequency |
 | Vigenere | Polyalphabetic | Word | 26^m | Kasiski / IC |
 | Monoalphabetic | Substitution | Permutation | 26! | Frequency analysis |
@@ -471,4 +482,4 @@ def test_roundtrip_all():
 
 ## 14. Final Advice
 
-The visualizer is not a substitute for understanding. It is the best way to study, because writing a `Step` for every operation forces you to understand it correctly. Start with **Affine** (the simplest), get it fully working with the GUI and Step Viewer, then repeat the same pattern for the rest.
+The visualizer is not a substitute for understanding. It is the best way to study, because writing a `Step` for every operation forces you to understand it correctly. Start with **Caesar** (the simplest), get it fully working with the GUI and Step Viewer, then repeat the same pattern for the rest.
