@@ -1,6 +1,6 @@
-# CipherLab: Desktop Cryptography Visualizer
+# Cryptography Visualizer
 
-A desktop educational tool that implements **12 algorithms** from the course and shows **every encryption step visually** (step-by-step), together with an Attack Mode and comparison tools.
+A desktop educational tool that implements **12 algorithms** from the course and shows **every encryption step visually** (step-by-step), together with comparison and learning tools.
 
 ---
 
@@ -59,7 +59,7 @@ A Python desktop application where the user can:
 |---|---|---|
 | Language | Python 3.10+ | Fast to write, well suited to cryptography |
 | GUI | CustomTkinter (or PySide6 for a more advanced look) | Modern look and built-in dark mode |
-| Charts | matplotlib (embedded in the GUI) | Frequency bar charts, avalanche heatmaps |
+| Charts | matplotlib (embedded in the GUI) | Comparison charts (letter frequency, key space) |
 | Testing | pytest | Verify each cipher against known test vectors |
 | Packaging | PyInstaller | Produce an `.exe` for delivery |
 | Hashing | `hashlib` (allowed) | SHA-256 / PBKDF2 |
@@ -101,13 +101,6 @@ CipherLab/
 │   │   ├── rsa.py               # (plus)
 │   │   └── password_hash.py     # (plus)
 │   │
-│   └── attacks/
-│       ├── frequency.py         # Monoalphabetic
-│       ├── brute_affine.py      # Affine (312 keys)
-│       ├── kasiski_vigenere.py  # Vigenere
-│       ├── brute_generic.py     # Rail Fence / Row Transposition
-│       └── avalanche.py         # DES / AES
-│
 ├── gui/
 │   ├── app.py                   # main window
 │   ├── sidebar.py               # algorithm list
@@ -118,7 +111,6 @@ CipherLab/
 │   │   ├── grid_renderer.py     # Rail Fence, Row Transposition
 │   │   ├── bits_renderer.py     # Vernam, DES
 │   │   └── text_renderer.py     # Vigenere, Affine, Mono, RSA, Hashing
-│   ├── attack_tab.py
 │   ├── compare_tab.py
 │   ├── cascade_tab.py
 │   ├── learn_tab.py
@@ -235,8 +227,7 @@ class Playfair(BaseCipher):
 #### 3) Monoalphabetic
 - **Type:** Substitution using a random permutation of the 26 letters.
 - **Visualizer steps:** show the mapping table (`A->Q, B->W, ...`) and highlight the substituted letter for each character.
-- **Key space:** 26! (about 4 x 10^26), so brute force is infeasible, but it is broken by frequency analysis.
-- **Attack Mode:** bar chart of letter frequencies in the ciphertext compared with normal English frequencies (E, T, A, O, ...), with suggested mappings.
+- **Key space:** 26! (about 4 x 10^26), so brute force is infeasible.
 
 #### 4) Vernam (One-Time Pad)
 - **Type:** XOR of the message with a key that is the same length, truly random, and never reused.
@@ -248,7 +239,6 @@ class Playfair(BaseCipher):
 - **Type:** Transposition.
 - **Visualizer steps:** draw the actual zigzag with the chosen number of rails, then read the rails row by row.
 - **Test vector:** plaintext `WEAREDISCOVEREDFLEEATONCE`, 3 rails gives `WECRLTEERDSOEEFEAOCAIVDEN`.
-- **Attack:** brute force over the number of rails.
 
 #### 6) Row Transposition
 - **Type:** Transposition using a table and a column order.
@@ -269,7 +259,6 @@ class Playfair(BaseCipher):
 - **Condition:** `gcd(a, 26) = 1`, so `a` is one of {1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25} (12 values).
 - **Key space:** 12 x 26 = 312 keys.
 - **Visualizer steps:** a per-letter table: letter number, then `a*P + b`, then `mod 26`, then the resulting letter. Also show the modular inverse computed with the Extended Euclidean algorithm.
-- **Attack Mode:** brute force all 312 keys and rank results by how close they are to English (letter-frequency score).
 
 ---
 
@@ -331,7 +320,7 @@ class Playfair(BaseCipher):
   2. SHA-256 with a random **salt**.
   3. **PBKDF2** (`hashlib.pbkdf2_hmac`) with a large iteration count.
 - **Visualizer steps:** show `salt || password`, then the hash, then storage as `salt:hash`. At login, recompute and compare.
-- **Attack demo:** a small dictionary / rainbow table that cracks the unsalted hash but fails against the salted one. Show timing differences for different iteration counts.
+- **Timing demo:** show how hashing time grows with the iteration count.
 - **Likely questions:** Why use a salt? Why is hashing not encryption? Why use many iterations?
 
 ---
@@ -341,16 +330,14 @@ class Playfair(BaseCipher):
 | # | Feature | Description |
 |---|---|---|
 | 1 | Step Viewer | Next / Prev / Play, speed control, slider to jump to any step |
-| 2 | Attack Mode | Frequency (Mono), brute force 312 keys (Affine), Kasiski + IC (Vigenere), brute force (Rail Fence / Row Transposition) |
-| 3 | Avalanche Demo | Flip one bit in DES/AES input or key, show a heatmap and the percentage of changed bits (about 50%) |
-| 4 | Compare Tab | Same text through every cipher, a table (key space, type, weakness), and letter-frequency charts before and after encryption |
-| 5 | Cascade Builder | Chain ciphers (Vigenere, then Rail Fence, then AES) and decrypt in reverse order |
-| 6 | Learn Tab | Theory plus a worked example for each algorithm |
-| 7 | Quiz Mode | The app gives a ciphertext and key, the user solves it, and the app checks the answer |
-| 8 | Export | Save steps as PDF / PNG / TXT |
-| 9 | Dark / Light mode | Provided by CustomTkinter |
+| 2 | Compare Tab | Same text through every cipher, a table (key space, type, weakness), and letter-frequency charts before and after encryption |
+| 3 | Cascade Builder | Chain ciphers (Vigenere, then Rail Fence, then AES) and decrypt in reverse order |
+| 4 | Learn Tab | Theory plus a worked example for each algorithm |
+| 5 | Quiz Mode | The app gives a ciphertext and key, the user solves it, and the app checks the answer |
+| 6 | Export | Save steps as PDF / PNG / TXT |
+| 7 | Dark / Light mode | Provided by CustomTkinter |
 
-**Priority order if time is short:** Step Viewer, Attack Mode, Cascade, Avalanche, Compare, then Learn / Quiz / Export.
+**Priority order if time is short:** Step Viewer, Cascade, Compare, then Learn / Quiz / Export.
 
 ---
 
@@ -360,8 +347,8 @@ class Playfair(BaseCipher):
 +--------------------------------------------------------------+
 |  CipherLab                                   [Dark/Light]    |
 +---------------+----------------------------------------------+
-|  Algorithms   |  [Encrypt/Decrypt] [Attack] [Compare]        |
-|  -----------  |  [Cascade] [Learn] [Quiz]                    |
+|  Algorithms   |  [Encrypt/Decrypt] [Compare] [Cascade]       |
+|  -----------  |  [Learn] [Quiz]                              |
 |  > Playfair   | -------------------------------------------- |
 |  > Vigenere   |  Plaintext:  [____________________________]  |
 |  > Monoalpha. |  Key:        [______________]  (key help)    |
@@ -390,8 +377,8 @@ class Playfair(BaseCipher):
 
 | Member | Responsibility | Deliverables |
 |---|---|---|
-| Member 1: Classical | Playfair, Vigenere, Mono, Vernam, Rail Fence, Row Transposition, Hill, Affine | All 8 ciphers, their steps, tests, and the classical Attack Mode |
-| Member 2: Modern | DES, AES, RSA, Hashing | All 4 modules, their steps, tests, Avalanche demo, and AES modes |
+| Member 1: Classical | Playfair, Vigenere, Mono, Vernam, Rail Fence, Row Transposition, Hill, Affine | All 8 ciphers, their steps, and tests |
+| Member 2: Modern | DES, AES, RSA, Hashing | All 4 modules, their steps, tests, and AES modes |
 | Member 3: GUI and Integration | Entire GUI, Step Viewer, Renderers, Compare, Cascade, Learn, Export | Complete interface, integration, PyInstaller build |
 
 **Agree from day one** on `Step` and `BaseCipher` (Section 4), before anyone starts coding, so the pieces merge cleanly.
@@ -404,8 +391,8 @@ class Playfair(BaseCipher):
 |---|---|
 | 1 | Agree on `Step` / `BaseCipher`, set up structure and a Git repo, get a basic GUI working with one cipher (for example Affine) |
 | 2 | Remaining classical ciphers, DES / AES (without advanced visualization), and the renderers |
-| 3 | Step Visualizer for all ciphers, RSA / Hashing, Attack Mode |
-| 4 | Cascade / Avalanche / Compare, tests, cleanup, `.exe`, and practice answering questions |
+| 3 | Step Visualizer for all ciphers, RSA / Hashing |
+| 4 | Cascade / Compare / Learn, tests, cleanup, `.exe`, and practice answering questions |
 
 ---
 
