@@ -1,1 +1,4 @@
-# Entry point for the cryptography learning application
+from gui.app import App
+
+if __name__ == "__main__":
+    App().mainloop()
