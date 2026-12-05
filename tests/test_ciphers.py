@@ -50,6 +50,8 @@ VECTORS = [
         "TTNAAPTMTSUOAODWCOIXKNLYPETZ",
         "ATTACKPOSTPONEDUNTILTWOAMXYZ",
     ),
+    ("Vernam", "HELLO", "XMCKL", "10080F0703", "HELLO"),
+    ("RSA", "A", "61,53,17", "2790", "A"),
 ]
 
 BAD_KEYS = [
@@ -62,6 +64,9 @@ BAD_KEYS = [
     ("Hill", "AAAA"),
     ("Rail Fence", "1"),
     ("Row Transposition", "1123"),
+    ("Vernam", "ABC"),
+    ("RSA", "10,53,17"),
+    ("RSA", "3,5,3"),
 ]
 
 
@@ -90,3 +95,16 @@ def test_hill_2x2_roundtrip():
     encrypted, _ = cipher.encrypt("CRYPTO", "HILL")
     decrypted, _ = cipher.decrypt(encrypted, "HILL")
     assert decrypted == "CRYPTO"
+
+
+def test_password_hashing():
+    cipher = BY_NAME["Password Hashing"]
+    result, steps = cipher.encrypt("password", "test-salt")
+    assert (
+        "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8"
+        in result
+    )
+    assert "Salt used: test-salt" in result
+    assert len(steps) > 0
+    assert cipher.can_decrypt is False
+    assert cipher.encrypt_label == "Hash"
