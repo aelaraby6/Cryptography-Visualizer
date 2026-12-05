@@ -24,54 +24,42 @@ class Caesar(BaseCipher):
         source = clean_text(text)
         direction = -shift if decrypt else shift
         action = "Decrypt" if decrypt else "Encrypt"
-        preposition = "backward" if decrypt else "forward"
+        operator = "-" if decrypt else "+"
 
         steps = [
             Step(
-                "Prepare the text",
-                f"Keep only the letters A-Z and convert them to uppercase: {source}",
+                "Input and key",
+                f"Cleaned text: {source or '(empty)'}. Shift k = {shift}.",
                 [
-                    ["Input", "Cleaned text"],
-                    [text, source],
+                    ["Text", "Shift k"],
+                    [source, shift],
                 ],
-            ),
-            Step(
-                "Key",
-                f"Move every letter {preposition} by {shift} position(s).",
-                [
-                    ["Direction", "Shift"],
-                    [action, shift],
-                ],
-            ),
+            )
         ]
 
+        rows = [["Letter", "Number", f"Number {operator} k", "mod 26", "Result"]]
         result = []
         for letter in source:
-            index = ALPHABET.index(letter)
-            shifted = index + direction
+            number = ALPHABET.index(letter)
+            shifted = number + direction
             new_index = shifted % 26
             new_letter = ALPHABET[new_index]
             result.append(new_letter)
-            steps.append(
-                Step(
-                    f"{action} {letter}",
-                    (
-                        f"{letter} is {index}. "
-                        f"{index} {direction:+d} = {shifted}. "
-                        f"{shifted} mod 26 = {new_index}, which is {new_letter}."
-                    ),
-                    [
-                        ["Letter", "Index", "Shifted", "Mod 26", "Result"],
-                        [letter, index, shifted, new_index, new_letter],
-                    ],
-                )
+            rows.append([letter, number, shifted, new_index, new_letter])
+
+        steps.append(
+            Step(
+                f"{action} each letter",
+                f"Use C = (P {operator} k) mod 26 for every letter.",
+                rows,
             )
+        )
 
         result_text = "".join(result)
         steps.append(
             Step(
                 "Result",
-                f"{action}ed text: {result_text}",
+                f"{action}ed text: {result_text or '(empty)'}",
                 [
                     ["Input", "Output"],
                     [source, result_text],
