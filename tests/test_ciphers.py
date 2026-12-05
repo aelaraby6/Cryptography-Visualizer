@@ -22,6 +22,34 @@ VECTORS = [
         "ZICVTWQNGRZGVTWAVZHCQYGLMGJ",
         "WEAREDISCOVEREDSAVEYOURSELF",
     ),
+    (
+        "Playfair",
+        "INSTRUMENTS",
+        "MONARCHY",
+        "GATLMZCLRQXA",
+        "INSTRUMENTSX",
+    ),
+    (
+        "Hill",
+        "PAYMOREMONEY",
+        "RRFVSVCCT",
+        "LNSHDLEWMTRW",
+        "PAYMOREMONEY",
+    ),
+    (
+        "Rail Fence",
+        "WEAREDISCOVEREDFLEEATONCE",
+        "3",
+        "WECRLTEERDSOEEFEAOCAIVDEN",
+        "WEAREDISCOVEREDFLEEATONCE",
+    ),
+    (
+        "Row Transposition",
+        "ATTACKPOSTPONEDUNTILTWOAMXYZ",
+        "4312567",
+        "TTNAAPTMTSUOAODWCOIXKNLYPETZ",
+        "ATTACKPOSTPONEDUNTILTWOAMXYZ",
+    ),
 ]
 
 BAD_KEYS = [
@@ -29,6 +57,11 @@ BAD_KEYS = [
     ("Affine", "2,5"),
     ("Monoalphabetic", "ABC"),
     ("Vigenere", ""),
+    ("Playfair", ""),
+    ("Hill", "ABC"),
+    ("Hill", "AAAA"),
+    ("Rail Fence", "1"),
+    ("Row Transposition", "1123"),
 ]
 
 
@@ -50,3 +83,10 @@ def test_decrypt(name, text, key, encrypted, decrypted):
 def test_bad_key(name, key):
     with pytest.raises(ValueError):
         BY_NAME[name].encrypt("HELLO", key)
+
+
+def test_hill_2x2_roundtrip():
+    cipher = BY_NAME["Hill"]
+    encrypted, _ = cipher.encrypt("CRYPTO", "HILL")
+    decrypted, _ = cipher.decrypt(encrypted, "HILL")
+    assert decrypted == "CRYPTO"
