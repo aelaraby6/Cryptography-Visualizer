@@ -51,6 +51,14 @@ VECTORS = [
         "ATTACKPOSTPONEDUNTILTWOAMXYZ",
     ),
     ("Vernam", "HELLO", "XMCKL", "10080F0703", "HELLO"),
+    ("DES", "0123456789ABCDEF", "133457799BBCDFF1", "85E813540F0AB405", "0123456789ABCDEF"),
+    (
+        "AES",
+        "00112233445566778899AABBCCDDEEFF",
+        "000102030405060708090A0B0C0D0E0F",
+        "69C4E0D86A7B0430D8CDB78070B4C55A",
+        "00112233445566778899AABBCCDDEEFF",
+    ),
     ("RSA", "A", "61,53,17", "2790", "A"),
 ]
 
@@ -65,6 +73,8 @@ BAD_KEYS = [
     ("Rail Fence", "1"),
     ("Row Transposition", "1123"),
     ("Vernam", "ABC"),
+    ("DES", "1234"),
+    ("AES", "00010203"),
     ("RSA", "10,53,17"),
     ("RSA", "3,5,3"),
 ]
