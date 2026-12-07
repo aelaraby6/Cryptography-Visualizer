@@ -216,10 +216,3 @@ The home grid and the step viewer pick it up automatically.
 - **DES:** the standard worked example (`133457799BBCDFF1` / `0123456789ABCDEF` → `85E813540F0AB405`).
 - **Classical ciphers:** textbook vectors for Caesar, Playfair, Vigenere, Hill, Rail Fence, and Row Transposition.
 
----
-
-## License
-
-No license file is currently included. If you plan to reuse this project, please contact the repository owner first.
-
-<p align="center"><sub>Decrypt the process, not just the message.</sub></p>
