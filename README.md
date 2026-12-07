@@ -1,10 +1,6 @@
 # Cryptography-Visualizer
 
-**Don't just get the ciphertext — watch the cipher happen.**
-
 A desktop playground for **13 classical and modern cryptographic algorithms** where every operation returns its full working, not only its output. Pick a cipher, drop in a message and a key, and step through each round: the S-box substitution, the modular arithmetic, the zigzag, the Extended Euclidean Algorithm — every middle value laid out in plain text tables until the result appears.
-
-> Built to make cryptography *explainable* instead of a black box.
 
 ---
 
