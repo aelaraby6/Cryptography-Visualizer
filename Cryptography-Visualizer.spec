@@ -22,7 +22,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='CipherLab',
+    name='Cryptography-Visualizer',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

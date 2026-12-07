@@ -1,6 +1,6 @@
-# CipherLab
+# Cryptography-Visualizer
 
-CipherLab is a desktop application for exploring classical and modern ciphers. The home page lists every supported cipher, and each cipher uses the same page for entering text and a key, encrypting or decrypting, and viewing the explanation steps.
+Cryptography-Visualizer is a desktop application for exploring classical and modern ciphers. The home page lists every supported cipher, and each cipher uses the same page for entering text and a key, encrypting or decrypting, and viewing the explanation steps.
 
 ## Run the app
 

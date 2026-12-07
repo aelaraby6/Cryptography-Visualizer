@@ -9,7 +9,7 @@ from gui.home_page import HomePage
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("CipherLab")
+        self.title("Cryptography-Visualizer")
         self.geometry("900x650")
         self.minsize(800, 620)
         self.configure(bg=theme.BG)

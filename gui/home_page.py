@@ -33,7 +33,7 @@ class HomePage(tk.Frame):
         ).pack(anchor="w")
         tk.Label(
             title_group,
-            text="CipherLab",
+            text="Cryptography-Visualizer",
             bg=theme.BG,
             fg=theme.TEXT,
             font=(theme.FONT, 34, "bold"),

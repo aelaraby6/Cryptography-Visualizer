@@ -1,4 +1,4 @@
-# Cryptography Visualizer
+﻿# Cryptography Visualizer
 
 A desktop educational tool that implements **13 algorithms** from the course and shows **every encryption step visually** (step-by-step), together with comparison and learning tools.
 
@@ -76,53 +76,53 @@ pip install customtkinter matplotlib pytest pyinstaller
 ## 3. Project Structure
 
 ```
-CipherLab/
-├── main.py                      # entry point
-├── requirements.txt
-├── README.md
-│
-├── core/                        # logic only, no GUI code
-│   ├── step.py                  # Step dataclass
-│   ├── base_cipher.py           # BaseCipher (common interface)
-│   ├── utils.py                 # gcd, modular inverse, text cleaning, bit helpers
-│   │
-│   ├── classical/
-│   │   ├── caesar.py
-│   │   ├── playfair.py
-│   │   ├── vigenere.py
-│   │   ├── monoalphabetic.py
-│   │   ├── vernam.py
-│   │   ├── rail_fence.py
-│   │   ├── row_transposition.py
-│   │   ├── hill.py
-│   │   └── affine.py
-│   │
-│   ├── modern/
-│   │   ├── des.py               # + des_tables.py (IP, E, S-boxes, ...)
-│   │   ├── aes.py               # + aes_tables.py (S-box, Rcon)
-│   │   ├── rsa.py               # (plus)
-│   │   └── password_hash.py     # (plus)
-│   │
-├── gui/
-│   ├── app.py                   # main window
-│   ├── sidebar.py               # algorithm list
-│   ├── cipher_panel.py          # input, key, buttons
-│   ├── step_viewer.py           # Next / Prev / Play + canvas
-│   ├── renderers/               # drawing logic per data type
-│   │   ├── matrix_renderer.py   # Playfair, Hill, AES state
-│   │   ├── grid_renderer.py     # Rail Fence, Row Transposition
-│   │   ├── bits_renderer.py     # Vernam, DES
-│   │   └── text_renderer.py     # Caesar, Vigenere, Affine, Mono, RSA, Hashing
-│   ├── compare_tab.py
-│   ├── cascade_tab.py
-│   ├── learn_tab.py
-│   └── theme.py
-│
-└── tests/
-    ├── test_classical.py
-    ├── test_des.py
-    ├── test_aes.py
-    └── test_rsa.py
+Cryptography-Visualizer/
+â”œâ”€â”€ main.py                      # entry point
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ README.md
+â”‚
+â”œâ”€â”€ core/                        # logic only, no GUI code
+â”‚   â”œâ”€â”€ step.py                  # Step dataclass
+â”‚   â”œâ”€â”€ base_cipher.py           # BaseCipher (common interface)
+â”‚   â”œâ”€â”€ utils.py                 # gcd, modular inverse, text cleaning, bit helpers
+â”‚   â”‚
+â”‚   â”œâ”€â”€ classical/
+â”‚   â”‚   â”œâ”€â”€ caesar.py
+â”‚   â”‚   â”œâ”€â”€ playfair.py
+â”‚   â”‚   â”œâ”€â”€ vigenere.py
+â”‚   â”‚   â”œâ”€â”€ monoalphabetic.py
+â”‚   â”‚   â”œâ”€â”€ vernam.py
+â”‚   â”‚   â”œâ”€â”€ rail_fence.py
+â”‚   â”‚   â”œâ”€â”€ row_transposition.py
+â”‚   â”‚   â”œâ”€â”€ hill.py
+â”‚   â”‚   â””â”€â”€ affine.py
+â”‚   â”‚
+â”‚   â”œâ”€â”€ modern/
+â”‚   â”‚   â”œâ”€â”€ des.py               # + des_tables.py (IP, E, S-boxes, ...)
+â”‚   â”‚   â”œâ”€â”€ aes.py               # + aes_tables.py (S-box, Rcon)
+â”‚   â”‚   â”œâ”€â”€ rsa.py               # (plus)
+â”‚   â”‚   â””â”€â”€ password_hash.py     # (plus)
+â”‚
+â”œâ”€â”€ gui/
+â”‚   â”œâ”€â”€ app.py                   # main window
+â”‚   â”œâ”€â”€ sidebar.py               # algorithm list
+â”‚   â”œâ”€â”€ cipher_panel.py          # input, key, buttons
+â”‚   â”œâ”€â”€ step_viewer.py           # Next / Prev / Play + canvas
+â”‚   â”œâ”€â”€ renderers/               # drawing logic per data type
+â”‚   â”‚   â”œâ”€â”€ matrix_renderer.py   # Playfair, Hill, AES state
+â”‚   â”‚   â”œâ”€â”€ grid_renderer.py     # Rail Fence, Row Transposition
+â”‚   â”‚   â”œâ”€â”€ bits_renderer.py     # Vernam, DES
+â”‚   â”‚   â””â”€â”€ text_renderer.py     # Caesar, Vigenere, Affine, Mono, RSA, Hashing
+â”‚   â”œâ”€â”€ compare_tab.py
+â”‚   â”œâ”€â”€ cascade_tab.py
+â”‚   â”œâ”€â”€ learn_tab.py
+â”‚   â””â”€â”€ theme.py
+â”‚
+â””â”€â”€ tests/
+    â”œâ”€â”€ test_classical.py
+    â”œâ”€â”€ test_des.py
+    â”œâ”€â”€ test_aes.py
+    â””â”€â”€ test_rsa.py
 ```
 
 ---
@@ -355,7 +355,7 @@ class Playfair(BaseCipher):
 
 ```
 +--------------------------------------------------------------+
-|  CipherLab                                   [Dark/Light]    |
+|  Cryptography-Visualizer                     [Dark/Light]    |
 +---------------+----------------------------------------------+
 |  Algorithms   |  [Encrypt/Decrypt] [Compare] [Cascade]       |
 |  -----------  |  [Learn] [Quiz]                              |
