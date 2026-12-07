@@ -1,5 +1,4 @@
 import tkinter as tk
-from tkinter import ttk
 
 from core.registry import CIPHERS
 from gui import theme
@@ -29,15 +28,15 @@ class HomePage(tk.Frame):
             title_group,
             text="CRYPTOGRAPHY PLAYGROUND",
             bg=theme.BG,
-            fg=theme.ACCENT_LIGHT,
-            font=(theme.FONT, 9, "bold"),
+            fg=theme.ACCENT,
+            font=(theme.FONT, 10, "bold"),
         ).pack(anchor="w")
         tk.Label(
             title_group,
             text="CipherLab",
             bg=theme.BG,
             fg=theme.TEXT,
-            font=(theme.FONT, 32, "bold"),
+            font=(theme.FONT, 34, "bold"),
         ).pack(anchor="w", pady=(4, 0))
         tk.Label(
             title_group,
@@ -50,8 +49,8 @@ class HomePage(tk.Frame):
         tk.Label(
             header,
             text=f"{len(CIPHERS)} CIPHERS",
-            bg=theme.SURFACE,
-            fg=theme.ACCENT_LIGHT,
+            bg="#EEF4FF",
+            fg=theme.ACCENT,
             font=(theme.FONT, 9, "bold"),
             padx=14,
             pady=7,
@@ -62,8 +61,8 @@ class HomePage(tk.Frame):
         panel = tk.Frame(
             content,
             bg=theme.SURFACE,
-            padx=16,
-            pady=16,
+            padx=18,
+            pady=18,
             highlightbackground=theme.BORDER,
             highlightthickness=1,
         )
@@ -78,18 +77,20 @@ class HomePage(tk.Frame):
             if index == len(CIPHERS) - 1:
                 column = 1
             panel.grid_rowconfigure(row, weight=1)
-            style_name = (
-                theme.HIGHLIGHT_BUTTON
-                if cipher.name in theme.HIGHLIGHTED_CIPHERS
-                else theme.PRIMARY_BUTTON
-            )
-            button = ttk.Button(
+            is_highlight = cipher.name in theme.HIGHLIGHTED_CIPHERS
+            button = theme.RoundedButton(
                 panel,
                 text=cipher.name,
-                style=style_name,
                 command=lambda c=cipher: self.on_select(c),
+                height=58,
+                radius=20,
+                bg=theme.HIGHLIGHT_START if is_highlight else theme.BUTTON_BG,
+                hover_bg=theme.HIGHLIGHT_END if is_highlight else theme.BUTTON_HOVER,
+                fg="#FFFFFF" if is_highlight else theme.TEXT,
+                border=theme.HIGHLIGHT_BORDER if is_highlight else theme.BUTTON_BORDER,
+                font=(theme.FONT, 11, "bold"),
             )
-            button.grid(row=row, column=column, padx=6, pady=6, sticky="nsew")
+            button.grid(row=row, column=column, padx=8, pady=8, sticky="nsew")
 
         tk.Label(
             content,
